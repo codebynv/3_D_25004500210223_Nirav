@@ -53,3 +53,13 @@ Run the program in an interactive terminal, such as **VS Code → Terminal → N
 The file-processing demo creates or resets `accounts.db` and writes `corrupted.log` and `ledger.txt`. The self-audit uses separate `audit_*.tmp` files. These are runtime artifacts, not required source files for the submission ZIP.
 
 See [`documentation.md`](documentation.md) for the detailed design and compliance checklist.
+
+## Ledger integrity review
+
+When reviewing the micro-banking exercises, verify that each operation preserves the ledger invariants:
+
+- Reject invalid amounts before changing an account balance.
+- Ensure a failed transaction does not leave a partial debit or credit.
+- Check that the recorded balance agrees with the ordered transaction history.
+- Treat malformed or corrupted input files as an explicit error path.
+- Confirm that audit output identifies the failed check without exposing unrelated account data.
