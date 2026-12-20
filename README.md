@@ -63,3 +63,14 @@ When reviewing the micro-banking exercises, verify that each operation preserves
 - Check that the recorded balance agrees with the ordered transaction history.
 - Treat malformed or corrupted input files as an explicit error path.
 - Confirm that audit output identifies the failed check without exposing unrelated account data.
+
+## Transaction audit reconciliation
+
+Use the transaction history as the source for checking account state:
+
+- Recalculate the expected balance by applying transactions in their recorded order.
+- Compare the calculated balance with the stored account balance.
+- Check that transaction identifiers are unique and that each entry has a valid account reference.
+- Confirm that rejected transactions do not appear as successful ledger entries.
+- Keep audit timestamps and failure reasons useful for investigation.
+- Treat a mismatch as an integrity issue that must be reported, not silently repaired.
