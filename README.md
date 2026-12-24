@@ -74,3 +74,8 @@ Use the transaction history as the source for checking account state:
 - Confirm that rejected transactions do not appear as successful ledger entries.
 - Keep audit timestamps and failure reasons useful for investigation.
 - Treat a mismatch as an integrity issue that must be reported, not silently repaired.
+
+
+## Transaction Rollback Verification
+
+For each multi-step database operation, define which statements must succeed or fail together. Test an intentional failure midway through the operation and verify that rollback leaves no partial updates. Confirm that commit occurs only after all required validations pass, and document the expected database state for both success and failure.
